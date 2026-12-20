@@ -115,12 +115,21 @@ function renderOrders(orders) {
     ).join("");
     return `
       <tr>
-        <td><strong>${escapeHtml(order.order_number)}</strong></td>
-        <td>${escapeHtml(order.customer_name)}</td>
-        <td>${escapeHtml(order.item_summary || "—")}${order.notes ? `<br><small>${escapeHtml(order.notes)}</small>` : ""}</td>
-        <td>${escapeHtml(order.phone)}<br>${escapeHtml(order.area)} · ${escapeHtml(order.address)}</td>
-        <td>${formatPrice(order.total)} ر.ق</td>
-        <td>${escapeHtml(formatDate(order.created_at))}</td>
+        <td class="order-reference"><bdi dir="ltr"><strong>${escapeHtml(order.order_number)}</strong></bdi></td>
+        <td class="order-customer" dir="auto">${escapeHtml(order.customer_name)}</td>
+        <td class="order-products" dir="auto">
+          ${escapeHtml(order.item_summary || "—")}
+          ${order.notes ? `<small class="order-notes" dir="auto">ملاحظة: ${escapeHtml(order.notes)}</small>` : ""}
+        </td>
+        <td class="order-contact">
+          <bdi class="contact-phone" dir="ltr">${escapeHtml(order.phone)}</bdi>
+          <span class="contact-location" dir="auto">
+            <strong>المنطقة:</strong> ${escapeHtml(order.area)}
+            <br><strong>العنوان:</strong> ${escapeHtml(order.address)}
+          </span>
+        </td>
+        <td class="order-total"><bdi>${formatPrice(order.total)} ر.ق</bdi></td>
+        <td class="order-date"><time dir="auto" datetime="${escapeHtml(order.created_at)}">${escapeHtml(formatDate(order.created_at))}</time></td>
         <td><span class="pill ${order.status === "new" ? "new" : order.status === "delivered" ? "delivered" : ""}">${escapeHtml(statusNames[order.status] || order.status)}</span></td>
         <td><form class="actions" data-order-form="${escapeHtml(order.id)}">
           <select name="status" aria-label="حالة الطلب">${options}</select>
@@ -130,6 +139,13 @@ function renderOrders(orders) {
     `;
   }).join("") : `<tr><td colspan="8" class="empty">لا توجد طلبات بعد.</td></tr>`;
 }
+
+document.querySelectorAll(".sidebar nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelector(".sidebar nav a.active")?.classList.remove("active");
+    link.classList.add("active");
+  });
+});
 
 function renderDashboard(data) {
   products = data.products || [];
