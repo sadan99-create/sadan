@@ -1,337 +1,107 @@
-Line wrapLine wrap
-	<!doctype html>
-	<html lang="ar" dir="rtl">
-	<head>
-	  <meta charset="utf-8">
-	  <meta name="viewport" content="width=device-width, initial-scale=1">
-	  <meta name="referrer" content="strict-origin-when-cross-origin">
-	  <title>لوحة سدن | الإدارة</title>
-	  <link rel="stylesheet" href="admin.css">
-	</head>
-	<body>
-	  <main class="auth-page" id="auth-view">
-	    <section class="auth-card">
-	      <a class="admin-brand" href="../">سدن <small>لوحة إدارة المتجر</small></a>
-	      <h1>مرحبًا بعودتك</h1>
-	      <p>سجّلي الدخول لإدارة متجر سدن.</p>
-	      <div class="notice error hidden" id="login-message" role="alert"></div>
-	      <form id="login-form">
-	        <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="username"></label>
-	        <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password"></label>
-	        <button class="button" type="submit">تسجيل الدخول</button>
-	      </form>
-	    </section>
-	  </main>
-	
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>لوحة سدن | الإدارة</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="auth-page" id="auth-view">
+    <section class="auth-card">
+      <a class="admin-brand" href="../">سدن <small>لوحة إدارة المتجر</small></a>
+      <h1>مرحبًا بعودتك</h1>
+      <p>سجّلي الدخول لإدارة متجر سدن.</p>
+      <div class="notice error hidden" id="login-message" role="alert"></div>
+      <form id="login-form">
+        <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="username"></label>
+        <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="button" type="submit">تسجيل الدخول</button>
+      </form>
+    </section>
+  </main>
 
-	  <div class="admin-shell hidden" id="dashboard-view">
-	    <aside class="sidebar">
-	      <a class="sidebar-brand" href="#overview">سدن<small>إدارة المتجر</small></a>
-	      <nav aria-label="أقسام لوحة الإدارة">
-	        <span class="nav-label">لوحة المتجر</span>
-	        <a class="active" href="#overview">نظرة عامة</a>
-	        <span class="nav-label">إدارة المتجر</span>
-	        <a href="#orders">الطلبات</a>
-	        <a href="#products">المنتجات والمخزون</a>
-	        <a href="#product-form">إضافة منتج</a>
-	      </nav>
-	      <div class="sidebar-bottom">
-	        <a href="../" target="_blank" rel="noopener">عرض المتجر ↗</a>
-	        <button class="logout-button" id="logout-button" type="button">تسجيل الخروج</button>
-	      </div>
-	    </aside>
-	    <main class="admin-main">
-	      <header class="topbar"><strong>لوحة التحكم</strong><span id="admin-email"></span></header>
-	      <div class="content">
-	        <div class="notice error hidden flash" id="admin-message" role="alert"></div>
-	        <section id="overview">
-	          <div class="page-heading"><div><h1>نظرة عامة</h1><p>ملخص أداء متجر سدن</p></div></div>
-	          <div class="stats">
-	            <div class="stat"><span>المنتجات النشطة</span><strong id="stat-products">—</strong></div>
-	            <div class="stat"><span>إجمالي الطلبات</span><strong id="stat-orders">—</strong></div>
-	            <div class="stat"><span>طلبات جديدة</span><strong id="stat-new-orders">—</strong></div>
-	            <div class="stat"><span>مبيعات هذا الشهر · ر.ق</span><strong id="stat-revenue">—</strong></div>
-	          </div>
-	        </section>
-	
+  <div class="admin-shell hidden" id="dashboard-view">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="#overview">سدن<small>إدارة المتجر</small></a>
+      <nav aria-label="أقسام لوحة الإدارة">
+        <span class="nav-label">لوحة المتجر</span>
+        <a class="active" href="#overview">نظرة عامة</a>
+        <span class="nav-label">إدارة المتجر</span>
+        <a href="#orders">الطلبات</a>
+        <a href="#products">المنتجات والمخزون</a>
+        <a href="#product-form">إضافة منتج</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="../" target="_blank" rel="noopener">عرض المتجر ↗</a>
+        <button class="logout-button" id="logout-button" type="button">تسجيل الخروج</button>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <header class="topbar"><strong>لوحة التحكم</strong><span id="admin-email"></span></header>
+      <div class="content">
+        <div class="notice error hidden flash" id="admin-message" role="alert"></div>
+        <section id="overview">
+          <div class="page-heading"><div><h1>نظرة عامة</h1><p>ملخص أداء متجر سدن</p></div></div>
+          <div class="stats">
+            <div class="stat"><span>المنتجات النشطة</span><strong id="stat-products">—</strong></div>
+            <div class="stat"><span>إجمالي الطلبات</span><strong id="stat-orders">—</strong></div>
+            <div class="stat"><span>طلبات جديدة</span><strong id="stat-new-orders">—</strong></div>
+            <div class="stat"><span>مبيعات هذا الشهر · ر.ق</span><strong id="stat-revenue">—</strong></div>
+          </div>
+        </section>
 
-	        <section class="panel" id="orders">
-	          <div class="panel-head"><h2>أحدث الطلبات</h2><span class="pill" id="orders-count">0 طلب</span></div>
-	          <div class="table-wrap">
-	            <table class="orders-table">
-	              <thead><tr><th>رقم الطلب</th><th>العميلة</th><th>المنتجات</th><th>التواصل والعنوان</th><th>المجموع</th><th>التاريخ</th><th>الحالة</th><th>تحديث</th></tr></thead>
-	              <tbody id="orders-list"><tr><td colspan="8" class="empty">جارٍ تحميل الطلبات...</td></tr></tbody>
-	            </table>
-	          </div>
-	        </section>
-	
+        <section class="panel" id="orders">
+          <div class="panel-head"><h2>أحدث الطلبات</h2><span class="pill" id="orders-count">0 طلب</span></div>
+          <div class="table-wrap">
+            <table class="orders-table">
+              <thead><tr><th>رقم الطلب</th><th>العميلة</th><th>المنتجات</th><th>التواصل والعنوان</th><th>المجموع</th><th>التاريخ</th><th>الحالة</th><th>تحديث</th></tr></thead>
+              <tbody id="orders-list"><tr><td colspan="8" class="empty">جارٍ تحميل الطلبات...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
 
-	        <section class="panel" id="products">
-	          <div class="panel-head"><h2>المنتجات والمخزون</h2><a class="small-button" href="#product-form">إضافة منتج جديد</a></div>
-	          <div class="table-wrap">
-	            <table class="products-table">
-	              <thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-	              <tbody id="products-list"><tr><td colspan="6" class="empty">جارٍ تحميل المنتجات...</td></tr></tbody>
-	            </table>
-	          </div>
-	        </section>
-	
+        <section class="panel" id="products">
+          <div class="panel-head"><h2>المنتجات والمخزون</h2><a class="small-button" href="#product-form">إضافة منتج جديد</a></div>
+          <div class="table-wrap">
+            <table class="products-table">
+              <thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+              <tbody id="products-list"><tr><td colspan="6" class="empty">جارٍ تحميل المنتجات...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
 
-	        <section class="panel" id="product-form">
-	          <div class="panel-head"><h2 id="product-form-title">إضافة منتج</h2></div>
-	          <div class="panel-body">
-	            <form id="save-product-form">
-	              <input type="hidden" name="id">
-	              <div class="form-grid">
-	                <label>اسم المنتج<input name="name" required maxlength="190"></label>
-	                <label>التصنيف<select name="category" required>
-	                  <option value="abaya">عبايات</option><option value="dress">فساتين</option>
-	                  <option value="set">أطقم</option><option value="accessories">طرح وإكسسوارات</option>
-	                </select></label>
-	                <label>السعر · ر.ق<input name="price" type="number" min="0.01" step="0.01" required></label>
-	                <label>الكمية في المخزون<input name="stock" type="number" min="0" step="1" required value="0"></label>
-	                <label class="wide">رابط صورة HTTPS<input name="image_url" type="url" placeholder="https://..."></label>
-	                <label class="wide">أو ارفعي صورة جديدة (JPG / PNG / WebP، بحد أقصى 5MB)<input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-	                <label>شارة المنتج<input name="tag" maxlength="80" placeholder="جديد، حصري..."></label>
-	                <label>ألوان المنتج<input name="colors" required placeholder="#142f50, #e8b9b8" value="#142f50, #e8b9b8"></label>
-	                <label class="active-field"><span>حالة الظهور</span><span><input type="checkbox" name="active" checked> عرض في المتجر</span></label>
-	              </div>
-	              <div class="form-actions">
-	                <button class="button" id="save-product-button" type="submit">إضافة المنتج</button>
-	                <button class="secondary-button hidden" id="cancel-edit-button" type="button">إلغاء التعديل</button>
-	              </div>
-	            </form>
-	          </div>
-	        </section>
-	      </div>
-	    </main>
-	  </div>
-	  <script src="../supabase-config.js"></script>
-	  <script type="module" src="admin.js"></script>
-	</body>
-	</html>
-	
-	<!doctype html>
-	<html lang="ar" dir="rtl">
-	<head>
-	  <meta charset="utf-8">
-	  <meta name="viewport" content="width=device-width, initial-scale=1">
-	  <meta name="referrer" content="strict-origin-when-cross-origin">
-	  <title>لوحة سدن | الإدارة</title>
-	  <link rel="stylesheet" href="admin.css">
-	</head>
-	<body>
-	  <main class="auth-page" id="auth-view">
-	    <section class="auth-card">
-	      <a class="admin-brand" href="../">سدن <small>لوحة إدارة المتجر</small></a>
-	      <h1>مرحبًا بعودتك</h1>
-	      <p>سجّلي الدخول لإدارة متجر سدن.</p>
-	      <div class="notice error hidden" id="login-message" role="alert"></div>
-	      <form id="login-form">
-	        <label>البريد الإلكتروني<input type="email" name="email" reLine wrap
-	<!doctype html>
-	<html lang="ar" dir="rtl">
-	<head>
-	  <meta charset="utf-8">
-	  <meta name="viewport" content="width=device-width, initial-scale=1">
-	  <meta name="referrer" content="strict-origin-when-cross-origin">
-	  <title>لوحة سدن | الإدارة</title>
-	  <link rel="stylesheet" href="admin.css">
-	</head>
-	<body>
-	  <main class="auth-page" id="auth-view">
-	    <section class="auth-card">
-	      <a class="admin-brand" href="../">سدن <small>لوحة إدارة المتجر</small></a>
-	      <h1>مرحبًا بعودتك</h1>
-	      <p>سجّلي الدخول لإدارة متجر سدن.</p>
-	      <div class="notice error hidden" id="login-message" role="alert"></div>
-	      <form id="login-form">
-	        <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="username"></label>
-	        <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password"></label>
-	        <button class="button" type="submit">تسجيل الدخول</button>
-	      </form>
-	    </section>
-	  </main>
-	
-
-	  <div class="admin-shell hidden" id="dashboard-view">
-	    <aside class="sidebar">
-	      <a class="sidebar-brand" href="#overview">سدن<small>إدارة المتجر</small></a>
-	      <nav aria-label="أقسام لوحة الإدارة">
-	        <span class="nav-label">لوحة المتجر</span>
-	        <a class="active" href="#overview">نظرة عامة</a>
-	        <span class="nav-label">إدارة المتجر</span>
-	        <a href="#orders">الطلبات</a>
-	        <a href="#products">المنتجات والمخزون</a>
-	        <a href="#product-form">إضافة منتج</a>
-	      </nav>
-	      <div class="sidebar-bottom">
-	        <a href="../" target="_blank" rel="noopener">عرض المتجر ↗</a>
-	        <button class="logout-button" id="logout-button" type="button">تسجيل الخروج</button>
-	      </div>
-	    </aside>
-	    <main class="admin-main">
-	      <header class="topbar"><strong>لوحة التحكم</strong><span id="admin-email"></span></header>
-	      <div class="content">
-	        <div class="notice error hidden flash" id="admin-message" role="alert"></div>
-	        <section id="overview">
-	          <div class="page-heading"><div><h1>نظرة عامة</h1><p>ملخص أداء متجر سدن</p></div></div>
-	          <div class="stats">
-	            <div class="stat"><span>المنتجات النشطة</span><strong id="stat-products">—</strong></div>
-	            <div class="stat"><span>إجمالي الطلبات</span><strong id="stat-orders">—</strong></div>
-	            <div class="stat"><span>طلبات جديدة</span><strong id="stat-new-orders">—</strong></div>
-	            <div class="stat"><span>مبيعات هذا الشهر · ر.ق</span><strong id="stat-revenue">—</strong></div>
-	          </div>
-	        </section>
-	
-
-	        <section class="panel" id="orders">
-	          <div class="panel-head"><h2>أحدث الطلبات</h2><span class="pill" id="orders-count">0 طلب</span></div>
-	          <div class="table-wrap">
-	            <table class="orders-table">
-	              <thead><tr><th>رقم الطلب</th><th>العميلة</th><th>المنتجات</th><th>التواصل والعنوان</th><th>المجموع</th><th>التاريخ</th><th>الحالة</th><th>تحديث</th></tr></thead>
-	              <tbody id="orders-list"><tr><td colspan="8" class="empty">جارٍ تحميل الطلبات...</td></tr></tbody>
-	            </table>
-	          </div>
-	        </section>
-	
-
-	        <section class="panel" id="products">
-	          <div class="panel-head"><h2>المنتجات والمخزون</h2><a class="small-button" href="#product-form">إضافة منتج جديد</a></div>
-	          <div class="table-wrap">
-	            <table class="products-table">
-	              <thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-	              <tbody id="products-list"><tr><td colspan="6" class="empty">جارٍ تحميل المنتجات...</td></tr></tbody>
-	            </table>
-	          </div>
-	        </section>
-	
-
-	        <section class="panel" id="product-form">
-	          <div class="panel-head"><h2 id="product-form-title">إضافة منتج</h2></div>
-	          <div class="panel-body">
-	            <form id="save-product-form">
-	              <input type="hidden" name="id">
-	              <div class="form-grid">
-	                <label>اسم المنتج<input name="name" required maxlength="190"></label>
-	                <label>التصنيف<select name="category" required>
-	                  <option value="abaya">عبايات</option><option value="dress">فساتين</option>
-	                  <option value="set">أطقم</option><option value="accessories">طرح وإكسسوارات</option>
-	                </select></label>
-	                <label>السعر · ر.ق<input name="price" type="number" min="0.01" step="0.01" required></label>
-	                <label>الكمية في المخزون<input name="stock" type="number" min="0" step="1" required value="0"></label>
-	                <label class="wide">رابط صورة HTTPS<input name="image_url" type="url" placeholder="https://..."></label>
-	                <label class="wide">أو ارفعي صورة جديدة (JPG / PNG / WebP، بحد أقصى 5MB)<input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-	                <label>شارة المنتج<input name="tag" maxlength="80" placeholder="جديد، حصري..."></label>
-	                <label>ألوان المنتج<input name="colors" required placeholder="#142f50, #e8b9b8" value="#142f50, #e8b9b8"></label>
-	                <label class="active-field"><span>حالة الظهور</span><span><input type="checkbox" name="active" checked> عرض في المتجر</span></label>
-	              </div>
-	              <div class="form-actions">
-	                <button class="button" id="save-product-button" type="submit">إضافة المنتج</button>
-	                <button class="secondary-button hidden" id="cancel-edit-button" type="button">إلغاء التعديل</button>
-	              </div>
-	            </form>
-	          </div>
-	        </section>
-	      </div>
-	    </main>
-	  </div>
-	  <script src="../supabase-config.js"></script>
-	  <script type="module" src="admin.js"></script>
-	</body>
-	</html>
-	quired autocomplete="username"></label>
-	        <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password"></label>
-	        <button class="button" type="submit">تسجيل الدخول</button>
-	      </form>
-	    </section>
-	  </main>
-	
-
-	  <div class="admin-shell hidden" id="dashboard-view">
-	    <aside class="sidebar">
-	      <a class="sidebar-brand" href="#overview">سدن<small>إدارة المتجر</small></a>
-	      <nav aria-label="أقسام لوحة الإدارة">
-	        <span class="nav-label">لوحة المتجر</span>
-	        <a class="active" href="#overview">نظرة عامة</a>
-	        <span class="nav-label">إدارة المتجر</span>
-	        <a href="#orders">الطلبات</a>
-	        <a href="#products">المنتجات والمخزون</a>
-	        <a href="#product-form">إضافة منتج</a>
-	      </nav>
-	      <div class="sidebar-bottom">
-	        <a href="../" target="_blank" rel="noopener">عرض المتجر ↗</a>
-	        <button class="logout-button" id="logout-button" type="button">تسجيل الخروج</button>
-	      </div>
-	    </aside>
-	    <main class="admin-main">
-	      <header class="topbar"><strong>لوحة التحكم</strong><span id="admin-email"></span></header>
-	      <div class="content">
-	        <div class="notice error hidden flash" id="admin-message" role="alert"></div>
-	        <section id="overview">
-	          <div class="page-heading"><div><h1>نظرة عامة</h1><p>ملخص أداء متجر سدن</p></div></div>
-	          <div class="stats">
-	            <div class="stat"><span>المنتجات النشطة</span><strong id="stat-products">—</strong></div>
-	            <div class="stat"><span>إجمالي الطلبات</span><strong id="stat-orders">—</strong></div>
-	            <div class="stat"><span>طلبات جديدة</span><strong id="stat-new-orders">—</strong></div>
-	            <div class="stat"><span>مبيعات هذا الشهر · ر.ق</span><strong id="stat-revenue">—</strong></div>
-	          </div>
-	        </section>
-	
-
-	        <section class="panel" id="orders">
-	          <div class="panel-head"><h2>أحدث الطلبات</h2><span class="pill" id="orders-count">0 طلب</span></div>
-	          <div class="table-wrap">
-	            <table class="orders-table">
-	              <thead><tr><th>رقم الطلب</th><th>العميلة</th><th>المنتجات</th><th>التواصل والعنوان</th><th>المجموع</th><th>التاريخ</th><th>الحالة</th><th>تحديث</th></tr></thead>
-	              <tbody id="orders-list"><tr><td colspan="8" class="empty">جارٍ تحميل الطلبات...</td></tr></tbody>
-	            </table>
-	          </div>
-	        </section>
-	
-
-	        <section class="panel" id="products">
-	          <div class="panel-head"><h2>المنتجات والمخزون</h2><a class="small-button" href="#product-form">إضافة منتج جديد</a></div>
-	          <div class="table-wrap">
-	            <table class="products-table">
-	              <thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-	              <tbody id="products-list"><tr><td colspan="6" class="empty">جارٍ تحميل المنتجات...</td></tr></tbody>
-	            </table>
-	          </div>
-	        </section>
-	
-
-	        <section class="panel" id="product-form">
-	          <div class="panel-head"><h2 id="product-form-title">إضافة منتج</h2></div>
-	          <div class="panel-body">
-	            <form id="save-product-form">
-	              <input type="hidden" name="id">
-	              <div class="form-grid">
-	                <label>اسم المنتج<input name="name" required maxlength="190"></label>
-	                <label>التصنيف<select name="category" required>
-	                  <option value="abaya">عبايات</option><option value="dress">فساتين</option>
-	                  <option value="set">أطقم</option><option value="accessories">طرح وإكسسوارات</option>
-	                </select></label>
-	                <label>السعر · ر.ق<input name="price" type="number" min="0.01" step="0.01" required></label>
-	                <label>الكمية في المخزون<input name="stock" type="number" min="0" step="1" required value="0"></label>
-	                <label class="wide">رابط صورة HTTPS<input name="image_url" type="url" placeholder="https://..."></label>
-	                <label class="wide">أو ارفعي صورة جديدة (JPG / PNG / WebP، بحد أقصى 5MB)<input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-	                <label>شارة المنتج<input name="tag" maxlength="80" placeholder="جديد، حصري..."></label>
-	                <label>ألوان المنتج<input name="colors" required placeholder="#142f50, #e8b9b8" value="#142f50, #e8b9b8"></label>
-	                <label class="active-field"><span>حالة الظهور</span><span><input type="checkbox" name="active" checked> عرض في المتجر</span></label>
-	              </div>
-	              <div class="form-actions">
-	                <button class="button" id="save-product-button" type="submit">إضافة المنتج</button>
-	                <button class="secondary-button hidden" id="cancel-edit-button" type="button">إلغاء التعديل</button>
-	              </div>
-	            </form>
-	          </div>
-	        </section>
-	      </div>
-	    </main>
-	  </div>
-	  <script src="../supabase-config.js"></script>
-	  <script type="module" src="admin.js"></script>
-	</body>
-	</html>
-	
+        <section class="panel" id="product-form">
+          <div class="panel-head"><h2 id="product-form-title">إضافة منتج</h2></div>
+          <div class="panel-body">
+            <form id="save-product-form">
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <label>اسم المنتج<input name="name" required maxlength="190"></label>
+                <label>التصنيف<select name="category" required>
+                  <option value="abaya">عبايات</option><option value="dress">فساتين</option>
+                  <option value="set">أطقم</option><option value="accessories">طرح وإكسسوارات</option>
+                </select></label>
+                <label>السعر · ر.ق<input name="price" type="number" min="0.01" step="0.01" required></label>
+                <label>الكمية في المخزون<input name="stock" type="number" min="0" step="1" required value="0"></label>
+                <label class="wide">رابط صورة HTTPS<input name="image_url" type="url" placeholder="https://..."></label>
+                <label class="wide">أو ارفعي صورة جديدة (JPG / PNG / WebP، بحد أقصى 5MB)<input name="image_file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                <label>شارة المنتج<input name="tag" maxlength="80" placeholder="جديد، حصري..."></label>
+                <label>ألوان المنتج<input name="colors" required placeholder="#142f50, #e8b9b8" value="#142f50, #e8b9b8"></label>
+                <label class="active-field"><span>حالة الظهور</span><span><input type="checkbox" name="active" checked> عرض في المتجر</span></label>
+              </div>
+              <div class="form-actions">
+                <button class="button" id="save-product-button" type="submit">إضافة المنتج</button>
+                <button class="secondary-button hidden" id="cancel-edit-button" type="button">إلغاء التعديل</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../supabase-config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
