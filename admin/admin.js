@@ -33,8 +33,12 @@ function escapeHtml(value) {
 }
 
 function safeImageUrl(value) {
+  const rawValue = String(value ?? "").trim();
+  if (/^uploads\/products\/[a-zA-Z0-9._/-]+$/.test(rawValue)) {
+    return escapeHtml(rawValue);
+  }
   try {
-    const url = new URL(value);
+    const url = new URL(rawValue);
     return url.protocol === "https:" ? escapeHtml(url.href) : "";
   } catch {
     return "";
