@@ -692,3 +692,35 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
     bottom:64px;
   }
 }
+
+.header-tools #language-toggle.language-btn {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 32px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: row !important;
+  margin: 0 4px 0 0 !important;
+  padding: 0 !important;
+  border: 1px solid #c8bba7 !important;
+  border-radius: 999px !important;
+  background: #fffaf1 !important;
+  color: var(--navy) !important;
+  font-family: "Alexandria", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  z-index: 5;
+}
+@media (max-width:680px) {
+  .header-tools #language-toggle.language-btn {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 30px !important;
+    margin: 0 2px 0 0 !important;
+    font-size: 9px !important;
+  }
+}
