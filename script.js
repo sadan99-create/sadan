@@ -25,6 +25,7 @@ const translations = {
     shipping:"الشحن والتوصيل",
     returns:"الاستبدال والإرجاع",
     faq:"الأسئلة الشائعة",
+    instagram:"إنستغرام",
     contactUsTitle:"تواصلي معنا",
     sadanWhatsapp:"تواصل عبر واتساب",
     copyright:"© 2027 سدن. جميع الحقوق محفوظة",
@@ -105,6 +106,7 @@ const translations = {
     shipping:"Shipping & delivery",
     returns:"Exchanges & returns",
     faq:"Frequently asked questions",
+    instagram:"Instagram",
     contactUsTitle:"Connect with us",
     sadanWhatsapp:"Connect on WhatsApp",
     copyright:"© 2027 Sadan. All rights reserved",
@@ -240,6 +242,7 @@ function renderDynamicLanguage(language) {
   document.querySelectorAll(".text-link.dark").forEach(el => el.childNodes[0].textContent = `${t.showAll} `);
   document.querySelectorAll(".empty-cart").forEach(el => el.textContent = t.emptyCart);
   document.querySelectorAll(".floating-whatsapp").forEach(el => el.textContent = t.whatsapp);
+  document.querySelectorAll(".floating-instagram").forEach(el => el.textContent = t.instagram);
   document.querySelectorAll(".menu-btn").forEach(el => el.setAttribute("aria-label", t.menu));
   document.querySelectorAll("[data-open-search]").forEach(el => el.setAttribute("aria-label", t.search));
   document.querySelectorAll("[data-open-cart]").forEach(el => el.setAttribute("aria-label", t.cart));

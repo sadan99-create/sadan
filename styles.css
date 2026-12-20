@@ -141,6 +141,23 @@ footer { background: #f3efe8; padding-top: 60px; }
 .search-modal input { width: min(600px, calc(100% - 48px)); border: 0; border-bottom: 1px solid #aaa; text-align: center; outline: 0; padding: 12px; }
 .search-close { position: absolute; left: 24px; top: 18px; }
 .floating-whatsapp { position: fixed; z-index: 30; left: 22px; bottom: 22px; min-width: 96px; height: 44px; border-radius: 24px; background: #1f8f5f; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(21,47,85,.18); font-size: 12px; }
+.floating-instagram {
+  position: fixed;
+  z-index: 30;
+  left: 22px;
+  bottom: 74px;
+  min-width: 96px;
+  height: 44px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  box-shadow: 0 10px 28px rgba(20,47,80,.24);
+  font-size: 12px;
+  font-weight: 700;
+}
 .hero-pattern { opacity: .16; background-size: 70px 122px; }
 
 @media (max-width: 980px) {
@@ -662,5 +679,16 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
   }
   .product-name {
     font-size:10px;
+  }
+}
+
+@media (max-width:680px) {
+  .floating-whatsapp {
+    left:12px;
+    bottom:12px;
+  }
+  .floating-instagram {
+    left:12px;
+    bottom:64px;
   }
 }
