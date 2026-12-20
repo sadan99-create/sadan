@@ -525,17 +525,18 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
   height:68px;
   object-fit:contain;
   object-position:center;
-  transform:scaleX(1.12);
+  transform:scaleX(1.34);
 }
 .footer-logo.arabic-logo {
   width:160px;
   height:58px;
+  transform:scaleX(1.34);
 }
 @media (max-width:680px) {
   .brand-logo-image.arabic-logo {
     width:155px;
     height:52px;
-    transform:scaleX(1.12);
+    transform:scaleX(1.34);
   }
   .footer-logo.arabic-logo {
     width:150px;
