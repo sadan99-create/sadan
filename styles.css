@@ -416,7 +416,20 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
   .header-tools .icon-btn small { font-size:7px; }
   .header-tools .favorite-header { display:none; }
   .header-search { display:flex; width:86px; height:27px; }
-  .language-btn { width:30px !important; min-width:30px !important; height:28px !important; }
+  .language-btn {
+    display:flex !important;
+    width:34px !important;
+    min-width:34px !important;
+    height:30px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    border:1px solid #cfc1ad !important;
+    border-radius:999px;
+    background:#fff !important;
+    color:var(--navy) !important;
+    font-size:9px !important;
+    font-weight:700;
+  }
   .brand-ar { font-size:27px; }
   .brand-en { font-size:5px; }
   .main-nav.container { width:100%; justify-content:flex-start; padding:0 10px; gap:18px; font-size:8px; }

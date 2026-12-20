@@ -197,7 +197,7 @@ const productNamesEn = {
   "شال حرير سدن": "Sadan Silk Scarf",
   "طرحة شيفون روز": "Rose Chiffon Sheyla",
   "بروش لؤلؤ للطرحة": "Pearl Sheyla Brooch",
-  "طقم إكسسوارات سدان": "Sadan Accessories Set"
+  "طقم إكسسوارات سدن": "Sadan Accessories Set"
 };
 
 function currentLanguage() {
@@ -244,6 +244,8 @@ function renderDynamicLanguage(language) {
   document.querySelectorAll("[data-open-search]").forEach(el => el.setAttribute("aria-label", t.search));
   document.querySelectorAll("[data-open-cart]").forEach(el => el.setAttribute("aria-label", t.cart));
   document.querySelectorAll(".favorite-header").forEach(el => el.setAttribute("aria-label", t.favorite));
+  document.querySelectorAll("[data-open-cart] small").forEach(el => el.textContent = t.cart);
+  document.querySelectorAll(".favorite-header small").forEach(el => el.textContent = t.favorite);
 }
 
 const savedLanguage = localStorage.getItem("sadan-language");
@@ -276,12 +278,21 @@ function renderProducts(items) {
     const image = safeImageUrl(product.image);
     const language = currentLanguage();
     const name = productName(product);
+    const priceLocale = language === "en" ? "en-US" : "ar-QA";
+    const currency = language === "en" ? " QAR" : " ر.ق";
+    const tagTranslations = {
+      "جديد": "New",
+      "حصري": "Exclusive",
+      "الأكثر مبيعاً": "Best seller",
+      "حرير ناعم": "Soft silk"
+    };
+    const tag = language === "en" ? (tagTranslations[product.tag] || product.tag) : product.tag;
     const favoriteLabel = translations[language][favoriteIds.has(product.id) ? "removeFavorite" : "addFavorite"];
     return `
       <article class="product-card" data-category="${escapeHtml(product.category)}">
         <div class="product-image">
           <img ${image ? `src="${image}"` : ""} alt="${escapeHtml(name)}" loading="lazy">
-          ${product.tag ? `<span class="tag">${escapeHtml(product.tag)}</span>` : ""}
+          ${tag ? `<span class="tag">${escapeHtml(tag)}</span>` : ""}
           <button class="wishlist${favoriteIds.has(product.id) ? " active" : ""}" type="button" aria-label="${escapeHtml(favoriteLabel)}">
             <svg viewBox="0 0 24 24"><path d="M20.5 5.5c-1.8-2-4.8-1.7-6.5.3L12 8l-2-2.2c-1.7-2-4.7-2.3-6.5-.3-2 2.2-1.5 5.6.7 7.7L12 20l7.8-6.8c2.2-2.1 2.7-5.5.7-7.7Z"/></svg>
           </button>
@@ -289,7 +300,7 @@ function renderProducts(items) {
         <div class="product-info">
           <h3 class="product-name">${escapeHtml(name)}</h3>
           <div class="product-meta">
-            <span class="price">${Number(product.price).toLocaleString("ar-QA")} ر.ق</span>
+            <span class="price">${Number(product.price).toLocaleString(priceLocale)}${currency}</span>
             <div class="colors">${product.colors.filter(color => typeof color === "string" && /^#[0-9a-fA-F]{6}$/.test(color)).map(color => `<span class="color" style="background:${color}"></span>`).join("")}</div>
           </div>
         </div>
@@ -301,15 +312,17 @@ function renderProducts(items) {
 
 function renderCart() {
   const language = currentLanguage();
+  const priceLocale = language === "en" ? "en-US" : "ar-QA";
+  const currency = language === "en" ? " QAR" : " ر.ق";
   cartCount.textContent = cart.length;
   cartItems.innerHTML = cart.length ? cart.map((item, index) => `
     <div class="cart-item">
       <img src="${safeImageUrl(item.image)}" alt="${escapeHtml(productName(item))}">
-      <div><h4>${escapeHtml(productName(item))}</h4><span>${Number(item.price).toLocaleString(language === "en" ? "en-QA" : "ar-QA")} ر.ق</span></div>
+      <div><h4>${escapeHtml(productName(item))}</h4><span>${Number(item.price).toLocaleString(priceLocale)}${currency}</span></div>
       <button class="remove-item" type="button" data-index="${index}" aria-label="${translations[language].remove}">×</button>
     </div>
   `).join("") : `<p class="empty-cart">${translations[language].emptyCart}</p>`;
-  cartTotal.textContent = `${cart.reduce((sum, item) => sum + item.price, 0)} ر.ق`;
+  cartTotal.textContent = `${cart.reduce((sum, item) => sum + item.price, 0).toLocaleString(priceLocale)}${currency}`;
 }
 
 function openCart() {
@@ -403,7 +416,11 @@ document.querySelector(".favorite-header").addEventListener("click", () => {
 document.getElementById("header-search").addEventListener("input", event => {
   showingFavorites = false;
   const query = event.target.value.trim();
-  renderProducts(query ? products.filter(product => product.name.includes(query)) : products);
+  const normalized = query.toLocaleLowerCase();
+  renderProducts(query ? products.filter(product =>
+    product.name.includes(query) ||
+    productName(product).toLocaleLowerCase().includes(normalized)
+  ) : products);
   if (query) document.getElementById("abayas").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -452,7 +469,12 @@ document.querySelector(".search-close").addEventListener("click", closeCart);
 document.getElementById("search-input").addEventListener("input", event => {
   showingFavorites = false;
   const query = event.target.value.trim();
-  renderProducts(query ? products.filter(product => product.name.includes(query) || product.category.includes(query)) : products);
+  const normalized = query.toLocaleLowerCase();
+  renderProducts(query ? products.filter(product =>
+    product.name.includes(query) ||
+    productName(product).toLocaleLowerCase().includes(normalized) ||
+    product.category.includes(query)
+  ) : products);
 });
 
 document.querySelector(".announcement button").addEventListener("click", event => {
