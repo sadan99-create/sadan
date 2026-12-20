@@ -1,0 +1,10 @@
+/config.php
+/config.php.php
+*.log
+*.tmp
+*.temp
+.env
+.env.*
+/.supabase/
+/supabase/.temp/
+/_site/
