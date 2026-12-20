@@ -26,7 +26,7 @@ jobs:
           cp index.html script.js styles.css supabase-config.js sadan-logo.png _site/
           cp admin/index.html admin/admin.js admin/admin.css _site/admin/
           cp assets/sadan-logo.png _site/assets/sadan-logo.png
-          cp -R uploads _site/
+          if [ -d uploads ]; then mkdir -p _site/uploads && cp -R uploads/. _site/uploads/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
