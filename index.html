@@ -14,7 +14,7 @@
 <body>
   <div class="announcement">
     <span data-i18n="freeDelivery">توصيل مجاني داخل قطر للطلبات أكثر من 500 ر.ق</span>
-    <span class="top-location"><span data-i18n="qatar">قطر · الدوحة</span> <button type="button" id="language-toggle" aria-label="تغيير اللغة">AR</button></span>
+    <span class="top-location"><span data-i18n="qatar">قطر · الدوحة</span></span>
     <button type="button" aria-label="إغلاق الإعلان" data-i18n-aria="closeAnnouncement">×</button>
   </div>
 
@@ -24,6 +24,7 @@
         <button class="icon-btn menu-btn" type="button" aria-label="القائمة" aria-controls="main-nav" aria-expanded="false">
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
+        <button class="icon-btn language-btn" type="button" id="language-toggle" aria-label="Switch to English">AR</button>
         <button class="icon-btn cart-btn" type="button" aria-label="السلة" data-open-cart>
           <svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 10h10.6l2-7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
           <span class="cart-count">0</span>
@@ -78,23 +79,23 @@
     <section class="categories container" id="categories" aria-label="تصنيفات المتجر">
       <a class="category-card" href="#abayas" data-category-filter="abaya">
         <img src="https://images.pexels.com/photos/35324617/pexels-photo-35324617.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
-        <div><span>عبايات يومية</span><small>Casual Abayas</small></div>
+        <div><span data-i18n="dailyAbayas">عبايات يومية</span><small>Casual Abayas</small></div>
       </a>
       <a class="category-card" href="#abayas" data-category-filter="abaya">
         <img src="https://images.pexels.com/photos/35263643/pexels-photo-35263643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
-        <div><span>عبايات مناسبات</span><small>Occasion Abayas</small></div>
+        <div><span data-i18n="occasionAbayas">عبايات مناسبات</span><small>Occasion Abayas</small></div>
       </a>
       <a class="category-card" id="dresses" href="#abayas" data-category-filter="dress">
         <img src="https://images.pexels.com/photos/35790408/pexels-photo-35790408.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
-        <div><span>فساتين راقية</span><small>Luxury Dresses</small></div>
+        <div><span data-i18n="luxuryDresses">فساتين راقية</span><small>Luxury Dresses</small></div>
       </a>
       <a class="category-card" id="sets" href="#abayas" data-category-filter="set">
         <img src="https://images.pexels.com/photos/34957209/pexels-photo-34957209.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
-        <div><span>ملابس كاجوال</span><small>Modest Casual</small></div>
+        <div><span data-i18n="casualWear">ملابس كاجوال</span><small>Modest Casual</small></div>
       </a>
       <a class="category-card" id="accessories" href="#abayas" data-category-filter="accessories">
         <img src="https://images.pexels.com/photos/34821054/pexels-photo-34821054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
-        <div><span>طرح وإكسسوارات</span><small>Scarves &amp; Accessories</small></div>
+        <div><span data-i18n="accessories">طرح وإكسسوارات</span><small>Scarves &amp; Accessories</small></div>
       </a>
     </section>
 
@@ -135,8 +136,8 @@
         <h2 data-i18n="joinSadan">اشتركي في عالم سدن</h2>
       </div>
       <form class="newsletter-form">
-        <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required>
-        <button type="submit">اشتراك</button>
+        <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" data-i18n-placeholder="newsletterPlaceholder" required>
+        <button type="submit" data-i18n="subscribe">اشتراك</button>
       </form>
       <p class="newsletter-status" role="status" aria-live="polite"></p>
     </section>
@@ -145,7 +146,7 @@
   <footer>
     <div class="container footer-grid">
       <div class="footer-brand">
-        <div class="brand brand-logo"><img src="assets/sadan-arabic-final.png" alt="سدن" class="brand-logo-image arabic-logo footer-logo"></div>
+        <div class="footer-logo-wrap"><img src="assets/sadan-arabic-final.png" alt="سدن" class="footer-logo arabic-logo"></div>
         <p data-i18n="footerDescription">أناقة تعبر عنك، بتصاميم عربية معاصرة وشحن داخل دولة قطر.</p>
         <a class="footer-whatsapp" href="https://wa.me/97431131992" target="_blank" rel="noopener"><span data-i18n="whatsapp">واتساب</span>: +974 3113 1992</a>
         <a href="mailto:sadan99699@gmail.com">sadan99699@gmail.com</a>
@@ -172,8 +173,8 @@
 
   <div class="search-modal" aria-hidden="true">
     <button type="button" class="search-close" aria-label="إغلاق">×</button>
-    <label for="search-input">عن ماذا تبحثين؟</label>
-    <input id="search-input" type="search" placeholder="عباية، فستان، شال، إكسسوارات...">
+    <label for="search-input" data-i18n="searchTitle">عن ماذا تبحثين؟</label>
+    <input id="search-input" type="search" placeholder="عباية، فستان، شال، إكسسوارات..." data-i18n-placeholder="searchPlaceholder">
   </div>
   <div class="checkout-modal" aria-hidden="true">
     <form class="checkout-form">

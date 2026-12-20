@@ -52,7 +52,34 @@ const translations = {
     address:"العنوان بالتفصيل",
     notes:"ملاحظات إضافية",
     optional:"(اختياري)",
-    confirmWhatsApp:"تأكيد الطلب ومتابعة واتساب"
+    confirmWhatsApp:"تأكيد الطلب ومتابعة واتساب",
+    searchPlaceholder:"عباية، فستان، شال، إكسسوارات...",
+    searchTitle:"عن ماذا تبحثين؟",
+    newsletterPlaceholder:"بريدك الإلكتروني",
+    newsletterEmail:"البريد الإلكتروني",
+    subscribe:"اشتراك",
+    newOrder:"طلب جديد · قطر",
+    codDetails:"الدفع عند الاستلام حاليًا. ستُسجل بيانات الطلب لإدارته من لوحة سدن.",
+    emptyCart:"حقيبتك فارغة",
+    emptyProducts:"لا توجد منتجات في هذا القسم بعد.",
+    addToCart:"أضيفي للسلة",
+    removeFavorite:"إزالة من المفضلة",
+    addFavorite:"إضافة إلى المفضلة",
+    remove:"حذف",
+    showAll:"عرض الكل",
+    codAvailable:"الدفع عند الاستلام متاح حاليًا، والدفع الإلكتروني يُفعّل لاحقًا.",
+    electronicPayment:"الدفع الإلكتروني — قريبًا",
+    loadingProducts:"جارٍ تحميل المنتجات...",
+    favorites:"مفضلتك",
+    menu:"القائمة",
+    search:"البحث",
+    cart:"السلة",
+    favorite:"المفضلة",
+    dailyAbayas:"عبايات يومية",
+    occasionAbayas:"عبايات مناسبات",
+    luxuryDresses:"فساتين راقية",
+    casualWear:"ملابس كاجوال",
+    codFailed:"خدمة الاشتراك غير متاحة حاليًا؛ لم يتم تسجيل البريد الإلكتروني."
   },
   en: {
     freeDelivery:"Free delivery within Qatar for orders over 500 QAR",
@@ -105,7 +132,34 @@ const translations = {
     address:"Full address",
     notes:"Additional notes",
     optional:"(Optional)",
-    confirmWhatsApp:"Confirm order & continue to WhatsApp"
+    confirmWhatsApp:"Confirm order & continue to WhatsApp",
+    searchPlaceholder:"Abaya, dress, scarf, accessories...",
+    searchTitle:"What are you looking for?",
+    newsletterPlaceholder:"Your email address",
+    newsletterEmail:"Email address",
+    subscribe:"Subscribe",
+    newOrder:"New order · Qatar",
+    codDetails:"Cash on delivery is available. Your order details will be saved for Sadan's dashboard.",
+    emptyCart:"Your shopping bag is empty",
+    emptyProducts:"No products in this category yet.",
+    addToCart:"Add to bag",
+    removeFavorite:"Remove from favorites",
+    addFavorite:"Add to favorites",
+    remove:"Remove",
+    showAll:"View all",
+    codAvailable:"Cash on delivery is currently available. Online payment will be enabled later.",
+    electronicPayment:"Online payment — coming soon",
+    loadingProducts:"Loading products...",
+    favorites:"Favorites",
+    menu:"Menu",
+    search:"Search",
+    cart:"Cart",
+    favorite:"Favorites",
+    dailyAbayas:"Daily abayas",
+    occasionAbayas:"Occasion abayas",
+    luxuryDresses:"Luxury dresses",
+    casualWear:"Modest casual",
+    codFailed:"Subscription service is unavailable; your email was not saved."
   }
 };
 
@@ -129,13 +183,30 @@ function applyLanguage(language) {
   document.getElementById("language-toggle").textContent = isEnglish ? "EN" : "AR";
   document.getElementById("language-toggle").setAttribute("aria-label", isEnglish ? "Switch to Arabic" : "Switch to English");
   localStorage.setItem("sadan-language", language);
+  renderDynamicLanguage(language);
+  renderProducts(products);
+  renderCart();
 }
 
-const savedLanguage = localStorage.getItem("sadan-language");
-applyLanguage(savedLanguage === "en" ? "en" : "ar");
-document.getElementById("language-toggle").addEventListener("click", () => {
-  applyLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
-});
+
+const productNamesEn = {
+  "عباية لمعة الندى": "Neda Abaya",
+  "عباية حرير العقيق": "Aqiq Silk Abaya",
+  "عباية طرحة الزهور": "Flower Sheyla Abaya",
+  "طقم سحر المساء": "Evening Charm Set",
+  "شال حرير سدن": "Sadan Silk Scarf",
+  "طرحة شيفون روز": "Rose Chiffon Sheyla",
+  "بروش لؤلؤ للطرحة": "Pearl Sheyla Brooch",
+  "طقم إكسسوارات سدان": "Sadan Accessories Set"
+};
+
+function currentLanguage() {
+  return document.documentElement.lang === "en" ? "en" : "ar";
+}
+
+function productName(product) {
+  return currentLanguage() === "en" ? (productNamesEn[product.name] || product.name) : product.name;
+}
 
 const grid = document.getElementById("product-grid");
 const storeStatus = document.getElementById("store-status");
@@ -147,6 +218,39 @@ const cartTotal = document.querySelector(".cart-total");
 let cart = [];
 const favoriteIds = new Set();
 let showingFavorites = false;
+
+function renderDynamicLanguage(language) {
+  const t = translations[language];
+  const searchInput = document.getElementById("search-input");
+  const headerSearch = document.getElementById("header-search");
+  if (searchInput) {
+    searchInput.placeholder = t.searchPlaceholder;
+    searchInput.closest(".search-modal")?.querySelector("label")?.replaceChildren(t.searchTitle);
+  }
+  if (headerSearch) headerSearch.placeholder = language === "en" ? "Search" : "البحث";
+  document.querySelectorAll(".newsletter-form input").forEach(input => {
+    input.placeholder = t.newsletterPlaceholder;
+    input.setAttribute("aria-label", t.newsletterEmail);
+  });
+  document.querySelectorAll(".newsletter-form button").forEach(button => button.textContent = t.subscribe);
+  document.querySelectorAll(".delivery-note").forEach(el => el.textContent = t.codAvailable);
+  document.querySelectorAll(".payment-placeholder").forEach(el => el.textContent = t.electronicPayment);
+  document.querySelectorAll(".checkout-form > .eyebrow").forEach(el => el.textContent = t.newOrder);
+  document.querySelectorAll(".checkout-form > small").forEach(el => el.textContent = t.codDetails);
+  document.querySelectorAll(".text-link.dark").forEach(el => el.childNodes[0].textContent = `${t.showAll} `);
+  document.querySelectorAll(".empty-cart").forEach(el => el.textContent = t.emptyCart);
+  document.querySelectorAll(".floating-whatsapp").forEach(el => el.textContent = t.whatsapp);
+  document.querySelectorAll(".menu-btn").forEach(el => el.setAttribute("aria-label", t.menu));
+  document.querySelectorAll("[data-open-search]").forEach(el => el.setAttribute("aria-label", t.search));
+  document.querySelectorAll("[data-open-cart]").forEach(el => el.setAttribute("aria-label", t.cart));
+  document.querySelectorAll(".favorite-header").forEach(el => el.setAttribute("aria-label", t.favorite));
+}
+
+const savedLanguage = localStorage.getItem("sadan-language");
+applyLanguage(savedLanguage === "en" ? "en" : "ar");
+document.getElementById("language-toggle").addEventListener("click", () => {
+  applyLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
+});
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -170,37 +274,41 @@ function safeImageUrl(value) {
 function renderProducts(items) {
   grid.innerHTML = items.length ? items.map(product => {
     const image = safeImageUrl(product.image);
+    const language = currentLanguage();
+    const name = productName(product);
+    const favoriteLabel = translations[language][favoriteIds.has(product.id) ? "removeFavorite" : "addFavorite"];
     return `
       <article class="product-card" data-category="${escapeHtml(product.category)}">
         <div class="product-image">
-          <img ${image ? `src="${image}"` : ""} alt="${escapeHtml(product.name)}" loading="lazy">
+          <img ${image ? `src="${image}"` : ""} alt="${escapeHtml(name)}" loading="lazy">
           ${product.tag ? `<span class="tag">${escapeHtml(product.tag)}</span>` : ""}
-          <button class="wishlist${favoriteIds.has(product.id) ? " active" : ""}" type="button" aria-label="${favoriteIds.has(product.id) ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}">
+          <button class="wishlist${favoriteIds.has(product.id) ? " active" : ""}" type="button" aria-label="${escapeHtml(favoriteLabel)}">
             <svg viewBox="0 0 24 24"><path d="M20.5 5.5c-1.8-2-4.8-1.7-6.5.3L12 8l-2-2.2c-1.7-2-4.7-2.3-6.5-.3-2 2.2-1.5 5.6.7 7.7L12 20l7.8-6.8c2.2-2.1 2.7-5.5.7-7.7Z"/></svg>
           </button>
         </div>
         <div class="product-info">
-          <h3 class="product-name">${escapeHtml(product.name)}</h3>
+          <h3 class="product-name">${escapeHtml(name)}</h3>
           <div class="product-meta">
             <span class="price">${Number(product.price).toLocaleString("ar-QA")} ر.ق</span>
             <div class="colors">${product.colors.filter(color => typeof color === "string" && /^#[0-9a-fA-F]{6}$/.test(color)).map(color => `<span class="color" style="background:${color}"></span>`).join("")}</div>
           </div>
         </div>
-        <button class="quick-add" type="button" data-id="${escapeHtml(product.id)}">أضيفي للسلة</button>
+        <button class="quick-add" type="button" data-id="${escapeHtml(product.id)}">${translations[language].addToCart}</button>
       </article>
     `;
-  }).join("") : `<p class="empty-products">لا توجد منتجات في هذا القسم بعد.</p>`;
+  }).join("") : `<p class="empty-products">${translations[currentLanguage()].emptyProducts}</p>`;
 }
 
 function renderCart() {
+  const language = currentLanguage();
   cartCount.textContent = cart.length;
   cartItems.innerHTML = cart.length ? cart.map((item, index) => `
     <div class="cart-item">
-      <img src="${safeImageUrl(item.image)}" alt="${escapeHtml(item.name)}">
-      <div><h4>${escapeHtml(item.name)}</h4><span>${Number(item.price).toLocaleString("ar-QA")} ر.ق</span></div>
-      <button class="remove-item" type="button" data-index="${index}" aria-label="حذف">×</button>
+      <img src="${safeImageUrl(item.image)}" alt="${escapeHtml(productName(item))}">
+      <div><h4>${escapeHtml(productName(item))}</h4><span>${Number(item.price).toLocaleString(language === "en" ? "en-QA" : "ar-QA")} ر.ق</span></div>
+      <button class="remove-item" type="button" data-index="${index}" aria-label="${translations[language].remove}">×</button>
     </div>
-  `).join("") : `<p class="empty-cart">حقيبتك فارغة</p>`;
+  `).join("") : `<p class="empty-cart">${translations[language].emptyCart}</p>`;
   cartTotal.textContent = `${cart.reduce((sum, item) => sum + item.price, 0)} ر.ق`;
 }
 
@@ -288,7 +396,7 @@ mainNav.addEventListener("click", event => {
 document.querySelector(".favorite-header").addEventListener("click", () => {
   showingFavorites = true;
   renderProducts(products.filter(product => favoriteIds.has(product.id)));
-  document.getElementById("products").querySelector("h2").textContent = "مفضلتك";
+  document.getElementById("products").querySelector("h2").textContent = translations[currentLanguage()].favorites;
   document.getElementById("abayas").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -354,7 +462,7 @@ document.querySelector(".announcement button").addEventListener("click", event =
 document.querySelector(".newsletter-form").addEventListener("submit", event => {
   event.preventDefault();
   document.querySelector(".newsletter-status").textContent =
-    "خدمة الاشتراك غير متاحة حاليًا؛ لم يتم تسجيل البريد الإلكتروني.";
+    translations[currentLanguage()].codFailed;
 });
 
 document.querySelector(".checkout-btn").addEventListener("click", () => {

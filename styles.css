@@ -473,6 +473,26 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
   font-display: swap;
 }
 .brand-logo { min-width:170px; }
+.language-btn {
+  border: 1px solid #e2d7c8 !important;
+  border-radius: 999px;
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 32px !important;
+  margin-inline: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  background: #fffaf1;
+  color: var(--navy);
+}
+.footer-logo-wrap {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
 .arabic-logo {
   width:220px;
   height:74px;
