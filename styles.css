@@ -473,6 +473,13 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
   font-display: swap;
 }
 .brand-logo { min-width:170px; }
+.arabic-logo {
+  width:220px;
+  height:74px;
+  object-fit:contain;
+  object-position:center;
+  transform:none;
+}
 .arabic-wordmark {
   display:block;
   direction:rtl;
@@ -499,15 +506,37 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
   transform:none;
 }
 .footer-logo {
-  width:150px;
+  width:170px;
   height:62px;
 }
 .header-top.container { height:74px; }
 @media (max-width:680px) {
   .brand-logo { min-width:132px; }
+  .arabic-logo { width:170px; height:56px; }
   .arabic-wordmark { font-size:39px; }
   .footer-wordmark { font-size:38px; }
   .brand-logo-image { width:132px; height:56px; transform:none; }
   .footer-logo { width:150px; height:62px; }
   .header-top.container { height:66px; }
+}
+
+.brand-logo-image.arabic-logo {
+  width:220px;
+  height:74px;
+  object-fit:contain;
+  object-position:center;
+}
+.footer-logo.arabic-logo {
+  width:170px;
+  height:62px;
+}
+@media (max-width:680px) {
+  .brand-logo-image.arabic-logo {
+    width:170px;
+    height:56px;
+  }
+  .footer-logo.arabic-logo {
+    width:150px;
+    height:52px;
+  }
 }
