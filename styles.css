@@ -467,7 +467,29 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
 .newsletter-status:empty { display:none; }
 
 /* Sadan brand logo */
+@font-face {
+  font-family: "Amiri Sadan";
+  src: url("assets/fonts/Amiri-Regular.ttf") format("truetype");
+  font-display: swap;
+}
 .brand-logo { min-width:170px; }
+.arabic-wordmark {
+  display:block;
+  direction:rtl;
+  color:#123b72;
+  font-family:"Amiri Sadan","Amiri","Noto Naskh Arabic",serif;
+  font-size:52px;
+  line-height:.82;
+  font-weight:400;
+  text-align:center;
+  white-space:nowrap;
+  transform:none;
+}
+.footer-wordmark {
+  width:150px;
+  font-size:44px;
+  text-align:right;
+}
 .brand-logo-image {
   display:block;
   width:170px;
@@ -483,6 +505,8 @@ footer { background:#f4ede2; color:var(--navy); border-top:1px solid #e1d4c5; }
 .header-top.container { height:74px; }
 @media (max-width:680px) {
   .brand-logo { min-width:132px; }
+  .arabic-wordmark { font-size:39px; }
+  .footer-wordmark { font-size:38px; }
   .brand-logo-image { width:132px; height:56px; transform:none; }
   .footer-logo { width:150px; height:62px; }
   .header-top.container { height:66px; }

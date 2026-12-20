@@ -22,11 +22,11 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Prepare public static files
         run: |
-          mkdir -p _site/admin _site/assets
-          cp index.html script.js styles.css supabase-config.js sadan-logo.png _site/
+          mkdir -p _site/admin
+          cp index.html script.js styles.css supabase-config.js _site/
+          cp -R assets _site/
           cp admin/index.html admin/admin.js admin/admin.css _site/admin/
-          cp assets/sadan-logo.png _site/assets/sadan-logo.png
-          if [ -d uploads ]; then mkdir -p _site/uploads && cp -R uploads/. _site/uploads/; fi
+          cp -R assets uploads _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

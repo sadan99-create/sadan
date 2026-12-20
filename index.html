@@ -12,42 +12,189 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="announcement"><span data-i18n="freeDelivery">توصيل مجاني داخل قطر للطلبات أكثر من 500 ر.ق</span><span class="top-location"><span data-i18n="qatar">قطر · الدوحة</span> <button type="button" id="language-toggle" aria-label="تغيير اللغة">AR</button></span><button type="button" aria-label="إغلاق الإعلان" data-i18n-aria="closeAnnouncement">×</button></div>
+  <div class="announcement">
+    <span data-i18n="freeDelivery">توصيل مجاني داخل قطر للطلبات أكثر من 500 ر.ق</span>
+    <span class="top-location"><span data-i18n="qatar">قطر · الدوحة</span> <button type="button" id="language-toggle" aria-label="تغيير اللغة">AR</button></span>
+    <button type="button" aria-label="إغلاق الإعلان" data-i18n-aria="closeAnnouncement">×</button>
+  </div>
+
   <header class="header">
     <div class="header-top container">
       <div class="header-tools">
-        <button class="icon-btn menu-btn" type="button" aria-label="القائمة" aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        <button class="icon-btn cart-btn" type="button" aria-label="السلة" data-open-cart><svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 10h10.6l2-7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg><span class="cart-count">0</span><small>السلة</small></button>
-        <button class="icon-btn favorite-header" type="button" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M20.5 5.5c-1.8-2-4.8-1.7-6.5.3L12 8l-2-2.2c-1.7-2-4.7-2.3-6.5-.3-2 2.2-1.5 5.6.7 7.7L12 20l7.8-6.8c2.2-2.1 2.7-5.5.7-7.7Z"/></svg><small>المفضلة</small></button>
+        <button class="icon-btn menu-btn" type="button" aria-label="القائمة" aria-controls="main-nav" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" type="button" aria-label="السلة" data-open-cart>
+          <svg viewBox="0 0 24 24"><path d="M3 5h2l2.2 10h10.6l2-7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+          <span class="cart-count">0</span>
+          <small>السلة</small>
+        </button>
+        <button class="icon-btn favorite-header" type="button" aria-label="المفضلة">
+          <svg viewBox="0 0 24 24"><path d="M20.5 5.5c-1.8-2-4.8-1.7-6.5.3L12 8l-2-2.2c-1.7-2-4.7-2.3-6.5-.3-2 2.2-1.5 5.6.7 7.7L12 20l7.8-6.8c2.2-2.1 2.7-5.5.7-7.7Z"/></svg>
+          <small>المفضلة</small>
+        </button>
       </div>
-      <a class="brand brand-logo" href="#new" aria-label="سدن الرئيسية"><img src="sadan-logo.png" alt="سدن" class="brand-logo-image"></a>
-      <div class="header-search"><input type="search" id="header-search" placeholder="البحث" aria-label="ابحثي في المتجر"><button class="icon-btn" type="button" aria-label="البحث" data-open-search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button></div>
+      <a class="brand brand-logo" href="#new" aria-label="سدن الرئيسية">
+        <span class="arabic-wordmark" lang="ar" dir="rtl" aria-label="سَدَن" style="display:block;font-family:'Amiri Sadan',serif;font-size:52px;line-height:.82;color:#123b72;direction:rtl">سَـدَن</span>
+      </a>
+      <div class="header-search">
+        <input type="search" id="header-search" placeholder="البحث" aria-label="ابحثي في المتجر">
+        <button class="icon-btn" type="button" aria-label="البحث" data-open-search>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </button>
+      </div>
     </div>
-    <nav class="main-nav container" id="main-nav" aria-label="التنقل الرئيسي"><a class="active" href="#new" data-i18n="home">الرئيسية</a><a href="#abayas" data-i18n="abayas">العبايات</a><a href="#categories" data-i18n="womenFashion">ملابس نسائية</a><a href="#new" data-i18n="newArrivals">وصل حديثاً</a><a href="#categories" data-i18n="eveningDresses">فساتين ومناسبات</a><a href="#products" data-i18n="bestsellers">القطع الأكثر مبيعاً</a><a href="#story" data-i18n="aboutSadan">عن سدن</a></nav>
+    <nav class="main-nav container" id="main-nav" aria-label="التنقل الرئيسي">
+      <a class="active" href="#new" data-i18n="home">الرئيسية</a>
+      <a href="#abayas" data-i18n="abayas">العبايات</a>
+      <a href="#categories" data-i18n="womenFashion">ملابس نسائية</a>
+      <a href="#new" data-i18n="newArrivals">وصل حديثاً</a>
+      <a href="#categories" data-i18n="eveningDresses">فساتين ومناسبات</a>
+      <a href="#products" data-i18n="bestsellers">القطع الأكثر مبيعاً</a>
+      <a href="#story" data-i18n="aboutSadan">عن سدن</a>
+    </nav>
   </header>
+
   <main>
     <section class="hero" id="new">
       <div class="hero-pattern"></div>
-      <div class="hero-content"><div class="hero-seal"><span data-i18n="collection">تشكيلة</span><strong>2027</strong><span data-i18n="luxury">الراقية</span></div><p class="eyebrow">سدن | SADAN</p><h1 data-i18n="heroTitle">أناقة الأصالة وفخامة التصميم</h1><p class="hero-copy" data-i18n="heroCopy">مجموعة العبايات والأزياء النسائية الراقية لعام 2027</p><div class="hero-actions"><a class="btn btn-primary" href="#abayas" data-i18n="exploreCollection">اكتشفي المجموعة الآن <span>←</span></a><a class="btn btn-rose" href="#categories" data-i18n="shopAbayas">تسوّقي العبايات</a></div></div>
-      <div class="hero-arch"><div class="arch-frame"><img src="https://images.pexels.com/photos/35263643/pexels-photo-35263643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="عباية زرقاء راقية بتطريز مستوحى من الهوية الخليجية"></div></div>
+      <div class="hero-content">
+        <div class="hero-seal"><span data-i18n="collection">تشكيلة</span><strong>2027</strong><span data-i18n="luxury">الراقية</span></div>
+        <p class="eyebrow">سدن | SADAN</p>
+        <h1 data-i18n="heroTitle">أناقة الأصالة وفخامة التصميم</h1>
+        <p class="hero-copy" data-i18n="heroCopy">مجموعة العبايات والأزياء النسائية الراقية لعام 2027</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#abayas" data-i18n="exploreCollection">اكتشفي المجموعة الآن <span>←</span></a>
+          <a class="btn btn-rose" href="#categories" data-i18n="shopAbayas">تسوّقي العبايات</a>
+        </div>
+      </div>
+      <div class="hero-arch">
+        <div class="arch-frame">
+          <img src="https://images.pexels.com/photos/35263643/pexels-photo-35263643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="عباية زرقاء راقية بتطريز مستوحى من الهوية الخليجية">
+        </div>
+      </div>
     </section>
+
     <section class="categories container" id="categories" aria-label="تصنيفات المتجر">
-      <a class="category-card" href="#abayas" data-category-filter="abaya"><img src="https://images.pexels.com/photos/35324617/pexels-photo-35324617.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt=""><div><span>عبايات يومية</span><small>Casual Abayas</small></div></a>
-      <a class="category-card" href="#abayas" data-category-filter="abaya"><img src="https://images.pexels.com/photos/35263643/pexels-photo-35263643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt=""><div><span>عبايات مناسبات</span><small>Occasion Abayas</small></div></a>
-      <a class="category-card" id="dresses" href="#abayas" data-category-filter="dress"><img src="https://images.pexels.com/photos/35790408/pexels-photo-35790408.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt=""><div><span>فساتين راقية</span><small>Luxury Dresses</small></div></a>
-      <a class="category-card" id="sets" href="#abayas" data-category-filter="set"><img src="https://images.pexels.com/photos/34957209/pexels-photo-34957209.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt=""><div><span>ملابس كاجوال</span><small>Modest Casual</small></div></a>
-      <a class="category-card" id="accessories" href="#abayas" data-category-filter="accessories"><img src="https://images.pexels.com/photos/34821054/pexels-photo-34821054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt=""><div><span>طرح وإكسسوارات</span><small>Scarves &amp; Accessories</small></div></a>
+      <a class="category-card" href="#abayas" data-category-filter="abaya">
+        <img src="https://images.pexels.com/photos/35324617/pexels-photo-35324617.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
+        <div><span>عبايات يومية</span><small>Casual Abayas</small></div>
+      </a>
+      <a class="category-card" href="#abayas" data-category-filter="abaya">
+        <img src="https://images.pexels.com/photos/35263643/pexels-photo-35263643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
+        <div><span>عبايات مناسبات</span><small>Occasion Abayas</small></div>
+      </a>
+      <a class="category-card" id="dresses" href="#abayas" data-category-filter="dress">
+        <img src="https://images.pexels.com/photos/35790408/pexels-photo-35790408.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
+        <div><span>فساتين راقية</span><small>Luxury Dresses</small></div>
+      </a>
+      <a class="category-card" id="sets" href="#abayas" data-category-filter="set">
+        <img src="https://images.pexels.com/photos/34957209/pexels-photo-34957209.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
+        <div><span>ملابس كاجوال</span><small>Modest Casual</small></div>
+      </a>
+      <a class="category-card" id="accessories" href="#abayas" data-category-filter="accessories">
+        <img src="https://images.pexels.com/photos/34821054/pexels-photo-34821054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=180" alt="">
+        <div><span>طرح وإكسسوارات</span><small>Scarves &amp; Accessories</small></div>
+      </a>
     </section>
-    <section class="products-section container" id="abayas"><div class="section-heading"><div id="products"><p class="eyebrow dark" data-i18n="featuredChoices">اختيارات سدن المميزة</p><h2 data-i18n="bestsellers">الأكثر رواجاً</h2></div><a class="text-link dark" href="#products">عرض الكل <span>←</span></a></div><div class="filter-bar" aria-label="تصفية المنتجات"><button class="filter active" type="button" data-filter="all" data-i18n="all">الكل</button><button class="filter" type="button" data-filter="abaya" data-i18n="abayas">عبايات</button><button class="filter" type="button" data-filter="dress" data-i18n="dresses">فساتين</button><button class="filter" type="button" data-filter="set" data-i18n="sets">أطقم</button><button class="filter" type="button" data-filter="accessories" data-i18n="accessories">طرح وإكسسوارات</button></div><p class="store-status" id="store-status" role="status" aria-live="polite"></p><div class="product-grid" id="product-grid"></div></section>
-    <section class="story" id="story"><div class="story-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=1000&amp;q=88" alt="تصميم أزياء سدن"></div><div class="story-content"><p class="eyebrow" data-i18n="ourStory">حكايتنا</p><h2 data-i18n="storyTitle">نصوغ الأنوثة بلمسة عربية أصيلة</h2><p data-i18n="storyCopy">منذ البداية، آمنّا بأن الموضة ليست مجرد أناقة، بل طريقة تعبير. لذلك نصمم كل قطعة لتجمع بين التفاصيل الراقية والراحة التي تستحقينها.</p><a class="btn btn-outline" href="#products" data-i18n="shopCollection">تسوّقي المجموعة</a></div></section>
-    <section class="newsletter"><div><p class="eyebrow dark" data-i18n="stayCloser">كوني الأقرب</p><h2 data-i18n="joinSadan">اشتركي في عالم سدن</h2></div><form class="newsletter-form"><input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required><button type="submit">اشتراك</button></form><p class="newsletter-status" role="status" aria-live="polite"></p></section>
+
+    <section class="products-section container" id="abayas">
+      <div class="section-heading">
+        <div id="products">
+          <p class="eyebrow dark" data-i18n="featuredChoices">اختيارات سدن المميزة</p>
+          <h2 data-i18n="bestsellers">الأكثر رواجاً</h2>
+        </div>
+        <a class="text-link dark" href="#products">عرض الكل <span>←</span></a>
+      </div>
+      <div class="filter-bar" aria-label="تصفية المنتجات">
+        <button class="filter active" type="button" data-filter="all" data-i18n="all">الكل</button>
+        <button class="filter" type="button" data-filter="abaya" data-i18n="abayas">عبايات</button>
+        <button class="filter" type="button" data-filter="dress" data-i18n="dresses">فساتين</button>
+        <button class="filter" type="button" data-filter="set" data-i18n="sets">أطقم</button>
+        <button class="filter" type="button" data-filter="accessories" data-i18n="accessories">طرح وإكسسوارات</button>
+      </div>
+      <p class="store-status" id="store-status" role="status" aria-live="polite"></p>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=88" alt="تصميم أزياء سدن">
+      </div>
+      <div class="story-content">
+        <p class="eyebrow" data-i18n="ourStory">حكايتنا</p>
+        <h2 data-i18n="storyTitle">نصوغ الأنوثة<br>بلمسة عربية أصيلة</h2>
+        <p data-i18n="storyCopy">منذ البداية، آمنّا بأن الموضة ليست مجرد أناقة، بل طريقة تعبير. لذلك نصمم كل قطعة لتجمع بين التفاصيل الراقية والراحة التي تستحقينها.</p>
+        <a class="btn btn-outline" href="#products" data-i18n="shopCollection">تسوّقي المجموعة</a>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow dark" data-i18n="stayCloser">كوني الأقرب</p>
+        <h2 data-i18n="joinSadan">اشتركي في عالم سدن</h2>
+      </div>
+      <form class="newsletter-form">
+        <input type="email" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required>
+        <button type="submit">اشتراك</button>
+      </form>
+      <p class="newsletter-status" role="status" aria-live="polite"></p>
+    </section>
   </main>
-  <footer><div class="container footer-grid"><div class="footer-brand"><div class="brand brand-logo"><img src="sadan-logo.png" alt="سدن" class="brand-logo-image footer-logo"></div><p data-i18n="footerDescription">أناقة تعبر عنك، بتصاميم عربية معاصرة وشحن داخل دولة قطر.</p><a class="footer-whatsapp" href="https://wa.me/97431131992" target="_blank" rel="noopener"><span data-i18n="whatsapp">واتساب</span>: +974 3113 1992</a><a href="mailto:sadan99699@gmail.com">sadan99699@gmail.com</a><p><span data-i18n="commercialRegister">رقم السجل التجاري</span>: <strong>260446</strong></p></div><div><h3 data-i18n="shop">تسوّقي</h3><a href="#new" data-i18n="newArrivals">وصل حديثاً</a><a href="#abayas" data-i18n="abayas">عبايات</a><a href="#dresses" data-i18n="dresses">فساتين</a><a href="#sets" data-i18n="sets">أطقم</a><a href="#accessories" data-i18n="accessories">طرح وإكسسوارات</a></div><div><h3 data-i18n="customerService">خدمة العملاء</h3><a href="mailto:sadan99699@gmail.com" data-i18n="contactUs">تواصل معنا</a><a href="https://wa.me/97431131992?text=مرحبًا%20سدن،%20أود%20الاستفسار%20عن%20الشحن%20والتوصيل" target="_blank" rel="noopener" data-i18n="shipping">الشحن والتوصيل</a><a href="https://wa.me/97431131992?text=مرحبًا%20سدن،%20أود%20الاستفسار%20عن%20الاستبدال%20والإرجاع" target="_blank" rel="noopener" data-i18n="returns">الاستبدال والإرجاع</a><a href="https://wa.me/97431131992?text=مرحبًا%20سدن،%20لدي%20استفسار" target="_blank" rel="noopener" data-i18n="faq">الأسئلة الشائعة</a></div><div><h3 data-i18n="contactUsTitle">تواصلي معنا</h3><a href="mailto:sadan99699@gmail.com">sadan99699@gmail.com</a><a href="https://wa.me/97431131992" target="_blank" rel="noopener" data-i18n="sadanWhatsapp">تواصل عبر واتساب</a></div></div><div class="container footer-bottom"><span data-i18n="copyright">© 2027 سدن. جميع الحقوق محفوظة</span></div></footer>
-  <aside class="cart-drawer" aria-hidden="true"><div class="drawer-head"><h2 data-i18n="shoppingBag">حقيبة التسوق</h2><button type="button" aria-label="إغلاق" data-close-cart data-i18n-aria="close">×</button></div><div class="cart-items"><p class="empty-cart">حقيبتك فارغة</p></div><div class="cart-footer"><div><span data-i18n="total">المجموع</span><strong class="cart-total">0 ر.ق</strong></div><p class="delivery-note">الدفع عند الاستلام متاح حاليًا، والدفع الإلكتروني يُفعّل لاحقًا.</p><button class="btn btn-primary checkout-btn" type="button" data-i18n="checkoutWhatsApp">إتمام الطلب عبر واتساب</button><button class="payment-placeholder" type="button" disabled>الدفع الإلكتروني — قريبًا</button></div></aside>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand brand-logo"><span class="arabic-wordmark footer-wordmark" lang="ar" dir="rtl" aria-label="سَدَن" style="display:block;font-family:'Amiri Sadan',serif;font-size:44px;line-height:.82;color:#123b72;direction:rtl;text-align:right;width:150px">سَـدَن</span></div>
+        <p data-i18n="footerDescription">أناقة تعبر عنك، بتصاميم عربية معاصرة وشحن داخل دولة قطر.</p>
+        <a class="footer-whatsapp" href="https://wa.me/97431131992" target="_blank" rel="noopener"><span data-i18n="whatsapp">واتساب</span>: +974 3113 1992</a>
+        <a href="mailto:sadan99699@gmail.com">sadan99699@gmail.com</a>
+        <p><span data-i18n="commercialRegister">رقم السجل التجاري</span>: <strong>260446</strong></p>
+      </div>
+      <div><h3 data-i18n="shop">تسوّقي</h3><a href="#new" data-i18n="newArrivals">وصل حديثاً</a><a href="#abayas" data-i18n="abayas">عبايات</a><a href="#dresses" data-i18n="dresses">فساتين</a><a href="#sets" data-i18n="sets">أطقم</a><a href="#accessories" data-i18n="accessories">طرح وإكسسوارات</a></div>
+      <div><h3 data-i18n="customerService">خدمة العملاء</h3><a href="mailto:sadan99699@gmail.com" data-i18n="contactUs">تواصل معنا</a><a href="https://wa.me/97431131992?text=مرحبًا%20سدن،%20أود%20الاستفسار%20عن%20الشحن%20والتوصيل" target="_blank" rel="noopener" data-i18n="shipping">الشحن والتوصيل</a><a href="https://wa.me/97431131992?text=مرحبًا%20سدن،%20أود%20الاستفسار%20عن%20الاستبدال%20والإرجاع" target="_blank" rel="noopener" data-i18n="returns">الاستبدال والإرجاع</a><a href="https://wa.me/97431131992?text=مرحبًا%20سدن،%20لدي%20استفسار" target="_blank" rel="noopener" data-i18n="faq">الأسئلة الشائعة</a></div>
+      <div><h3 data-i18n="contactUsTitle">تواصلي معنا</h3><a href="mailto:sadan99699@gmail.com">sadan99699@gmail.com</a><a href="https://wa.me/97431131992" target="_blank" rel="noopener" data-i18n="sadanWhatsapp">تواصل عبر واتساب</a></div>
+    </div>
+    <div class="container footer-bottom"><span data-i18n="copyright">© 2027 سدن. جميع الحقوق محفوظة</span></div>
+  </footer>
+
+  <aside class="cart-drawer" aria-hidden="true">
+    <div class="drawer-head"><h2 data-i18n="shoppingBag">حقيبة التسوق</h2><button type="button" aria-label="إغلاق" data-close-cart data-i18n-aria="close">×</button></div>
+    <div class="cart-items"><p class="empty-cart">حقيبتك فارغة</p></div>
+    <div class="cart-footer">
+      <div><span data-i18n="total">المجموع</span><strong class="cart-total">0 ر.ق</strong></div>
+      <p class="delivery-note">الدفع عند الاستلام متاح حاليًا، والدفع الإلكتروني يُفعّل لاحقًا.</p>
+      <button class="btn btn-primary checkout-btn" type="button" data-i18n="checkoutWhatsApp">إتمام الطلب عبر واتساب</button>
+      <button class="payment-placeholder" type="button" disabled>الدفع الإلكتروني — قريبًا</button>
+    </div>
+  </aside>
   <div class="overlay"></div>
-  <div class="search-modal" aria-hidden="true"><button type="button" class="search-close" aria-label="إغلاق">×</button><label for="search-input">عن ماذا تبحثين؟</label><input id="search-input" type="search" placeholder="عباية، فستان، شال، إكسسوارات..."></div>
-  <div class="checkout-modal" aria-hidden="true"><form class="checkout-form"><button type="button" class="checkout-close" aria-label="إغلاق">×</button><p class="eyebrow dark">طلب جديد · قطر</p><h2 data-i18n="deliveryDetails">بيانات التوصيل</h2><p class="checkout-error" role="alert"></p><label><span data-i18n="fullName">الاسم الكامل</span><input name="name" required maxlength="190" autocomplete="name"></label><label><span data-i18n="phone">رقم الهاتف</span><input name="phone" type="tel" required maxlength="24" autocomplete="tel" placeholder="+974"></label><label><span data-i18n="area">المنطقة</span><input name="area" required maxlength="120" autocomplete="address-level2"></label><label><span data-i18n="address">العنوان بالتفصيل</span><textarea name="address" required maxlength="2000" rows="3" autocomplete="street-address"></textarea></label><label><span data-i18n="notes">ملاحظات إضافية</span> <span data-i18n="optional">(اختياري)</span><textarea name="notes" maxlength="1000" rows="2"></textarea></label><button class="btn btn-primary checkout-submit" type="submit" data-i18n="confirmWhatsApp">تأكيد الطلب ومتابعة واتساب</button><small>الدفع عند الاستلام حاليًا. ستُسجل بيانات الطلب لإدارته من لوحة سدن.</small></form></div>
-  <a class="floating-whatsapp" href="https://wa.me/97431131992" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">واتساب</a>
-  <script src="supabase-config.js"></script><script src="script.js"></script>
+
+  <div class="search-modal" aria-hidden="true">
+    <button type="button" class="search-close" aria-label="إغلاق">×</button>
+    <label for="search-input">عن ماذا تبحثين؟</label>
+    <input id="search-input" type="search" placeholder="عباية، فستان، شال، إكسسوارات...">
+  </div>
+  <div class="checkout-modal" aria-hidden="true">
+    <form class="checkout-form">
+      <button type="button" class="checkout-close" aria-label="إغلاق">×</button>
+      <p class="eyebrow dark">طلب جديد · قطر</p>
+      <h2 data-i18n="deliveryDetails">بيانات التوصيل</h2>
+      <p class="checkout-error" role="alert"></p>
+      <label><span data-i18n="fullName">الاسم الكامل</span><input name="name" required maxlength="190" autocomplete="name"></label>
+      <label><span data-i18n="phone">رقم الهاتف</span><input name="phone" type="tel" required maxlength="24" autocomplete="tel" placeholder="+974"></label>
+      <label><span data-i18n="area">المنطقة</span><input name="area" required maxlength="120" autocomplete="address-level2"></label>
+      <label><span data-i18n="address">العنوان بالتفصيل</span><textarea name="address" required maxlength="2000" rows="3" autocomplete="street-address"></textarea></label>
+      <label><span data-i18n="notes">ملاحظات إضافية</span> <span data-i18n="optional">(اختياري)</span><textarea name="notes" maxlength="1000" rows="2"></textarea></label>
+      <button class="btn btn-primary checkout-submit" type="submit" data-i18n="confirmWhatsApp">تأكيد الطلب ومتابعة واتساب</button>
+      <small>الدفع عند الاستلام حاليًا. ستُسجل بيانات الطلب لإدارته من لوحة سدن.</small>
+    </form>
+  </div>
+  <a class="floating-whatsapp" href="https://wa.me/97431131992" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">
+    واتساب
+  </a>
+
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
