@@ -38,6 +38,7 @@
         <a href="#orders">الطلبات</a>
         <a href="#products">المنتجات والمخزون</a>
         <a href="#product-form">إضافة منتج</a>
+        <a href="#security">الأمان</a>
       </nav>
       <div class="sidebar-bottom">
         <a href="../" target="_blank" rel="noopener">عرض المتجر ↗</a>
@@ -100,6 +101,23 @@
               <div class="form-actions">
                 <button class="button" id="save-product-button" type="submit">إضافة المنتج</button>
                 <button class="secondary-button hidden" id="cancel-edit-button" type="button">إلغاء التعديل</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel" id="security">
+          <div class="panel-head"><h2>تغيير كلمة المرور</h2></div>
+          <div class="panel-body">
+            <p>سيتم تحديث كلمة مرور حساب الإدارة في Supabase Auth.</p>
+            <div class="notice hidden" id="password-message" role="status" aria-live="polite"></div>
+            <form id="change-password-form">
+              <div class="form-grid">
+                <label>كلمة المرور الجديدة<input type="password" name="password" required autocomplete="new-password"></label>
+                <label>تأكيد كلمة المرور الجديدة<input type="password" name="password_confirmation" required autocomplete="new-password"></label>
+              </div>
+              <div class="form-actions">
+                <button class="button" type="submit">تحديث كلمة المرور</button>
               </div>
             </form>
           </div>

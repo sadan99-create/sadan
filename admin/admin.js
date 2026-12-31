@@ -11,6 +11,8 @@ const adminMessage = document.getElementById("admin-message");
 const productsList = document.getElementById("products-list");
 const ordersList = document.getElementById("orders-list");
 const productForm = document.getElementById("save-product-form");
+const changePasswordForm = document.getElementById("change-password-form");
+const passwordMessage = document.getElementById("password-message");
 const categoryNames = { abaya: "عبايات", dress: "فساتين", set: "أطقم", accessories: "طرح وإكسسوارات" };
 const statusNames = {
   new: "جديد", confirmed: "تم التأكيد", preparing: "قيد التجهيز",
@@ -234,6 +236,35 @@ document.getElementById("logout-button").addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
   if (error) showMessage(adminMessage, "تعذر تسجيل الخروج. حاولي مرة أخرى.");
   else showLogin();
+});
+
+changePasswordForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!supabase) return;
+  const button = changePasswordForm.querySelector("button[type=submit]");
+  const password = changePasswordForm.elements.password.value;
+  const confirmation = changePasswordForm.elements.password_confirmation.value;
+  passwordMessage.classList.remove("error");
+  showMessage(passwordMessage, "");
+
+  if (password !== confirmation) {
+    passwordMessage.classList.add("error");
+    showMessage(passwordMessage, "كلمتا المرور غير متطابقتين.");
+    return;
+  }
+
+  button.disabled = true;
+  try {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+    changePasswordForm.reset();
+    showMessage(passwordMessage, "تم تحديث كلمة المرور بنجاح.");
+  } catch (error) {
+    passwordMessage.classList.add("error");
+    showMessage(passwordMessage, error.message || "تعذر تحديث كلمة المرور.");
+  } finally {
+    button.disabled = false;
+  }
 });
 
 productsList.addEventListener("click", async event => {
